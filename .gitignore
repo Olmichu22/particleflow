@@ -36,3 +36,5 @@ models
 logs
 
 env
+
+conda_env/
