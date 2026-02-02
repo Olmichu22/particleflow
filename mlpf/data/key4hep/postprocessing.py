@@ -662,13 +662,15 @@ def get_genparticles_and_adjacencies(dataset, prop_data, hit_data, calohit_links
     if np.array(mask_visible).sum() == 0:
         print("event does not have even one 'visible' particle. will skip event")
         return None
-
     if len(np.array(mask_visible)) == 1:
-        # event has only one particle (then index will be empty because no daughters)
+         
         gen_features = awkward.Record({feat: (gen_features[feat][mask_visible] if feat != "index" else None) for feat in gen_features.keys()})
     else:
-        gen_features = awkward.Record({feat: gen_features[feat][mask_visible] for feat in gen_features.keys()})
-
+        try:
+            gen_features = awkward.Record({feat: gen_features[feat][mask_visible] for feat in gen_features.keys()})
+        except Exception as e:
+            print(f"Skipping event because of error: {e}")
+            return None
     genparticle_to_hit = filter_adj(genparticle_to_hit, genpart_idx_all_to_filtered)
     genparticle_to_trk = filter_adj(genparticle_to_trk, genpart_idx_all_to_filtered)
 

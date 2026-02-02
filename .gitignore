@@ -38,3 +38,10 @@ logs
 env
 
 conda_env/
+Condor/
+tensorflow_datasets/
+.bashrc
+condorExecutable.sh
+condorSubmit
+run_all.log
+setupKey4Hep.sh
